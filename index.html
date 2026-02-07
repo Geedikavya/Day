@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Eswar ❤️</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  background:url("bg.jpeg") center/cover no-repeat fixed;
+  overflow:hidden;
+  font-family:'Segoe UI',sans-serif;
+  color:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+}
+
+.hidden{display:none;}
+
+button{
+  padding:10px 18px;
+  border:none;
+  border-radius:20px;
+  background:linear-gradient(45deg,#ff4b8b,#ff0066);
+  color:white;
+  font-size:15px;
+  cursor:pointer;
+  margin-top:15px;
+  box-shadow:0 0 12px rgba(255,0,102,0.6);
+}
+
+button:hover{transform:scale(1.05);}
+
+.heart-start{
+  font-size:90px;
+  animation:pulse 1.5s infinite;
+  cursor:pointer;
+}
+
+@keyframes pulse{
+  0%{transform:scale(1);}
+  50%{transform:scale(1.2);}
+  100%{transform:scale(1);}
+}
+
+.container{
+  background:rgba(0,0,0,0.5);
+  backdrop-filter:blur(8px);
+  padding:25px;
+  border-radius:25px;
+  width:90%;
+  max-width:380px;
+  box-shadow:0 0 30px rgba(255,0,100,0.4);
+}
+
+.title{
+  font-size:28px;
+  color:#ff8fc4;
+}
+
+.question{
+  margin-top:15px;
+  font-size:16px;
+}
+
+input{
+  width:90%;
+  padding:8px;
+  border-radius:12px;
+  border:none;
+  margin-top:8px;
+  text-align:center;
+}
+
+.warning{
+  color:#ffaaaa;
+  margin-top:6px;
+  font-size:14px;
+}
+
+.success{
+  color:#aaffcc;
+  font-size:17px;
+  margin-top:10px;
+}
+
+.photo{
+  width:220px;
+  height:220px;
+  border-radius:20px;
+  margin:15px auto;
+  background:url("photo.jpeg") center/cover no-repeat;
+  box-shadow:0 0 20px rgba(255,105,180,0.8);
+}
+
+.balloon,.heart-float{
+  position:absolute;
+  animation:floatUp linear infinite;
+}
+
+@keyframes floatUp{
+  from{transform:translateY(100vh);opacity:1;}
+  to{transform:translateY(-20vh);opacity:0;}
+}
+</style>
+</head>
+<body>
+
+<!-- START -->
+<div id="startScreen">
+  <div class="heart-start">❤️</div>
+  <div style="margin-top:10px;">Click Me 💖</div>
+</div>
+
+<!-- QUESTIONS -->
+<div id="quiz" class="container hidden">
+  <div class="title">My Love Quiz 💌</div>
+  <div id="qbox"></div>
+</div>
+
+<!-- PHOTO -->
+<div id="photoScreen" class="container hidden">
+  <div class="title">Little Surprise 💝</div>
+  <div class="photo"></div>
+  <button onclick="nextScene()">Next ➡️</button>
+</div>
+
+<!-- ROSE DAY -->
+<div id="roseScreen" class="container hidden">
+  <div class="title">🌹 Happy Rose Day Bangaram 🌹</div>
+  <div style="margin-top:10px;">Surprise nachinda? 🥰</div>
+  <button onclick="yes()">Yes 💖</button>
+  <button onclick="no()">No 🙈</button>
+</div>
+
+<script>
+document.querySelector(".heart-start").onclick=()=>{
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("quiz").classList.remove("hidden");
+  loadQuestion();
+};
+
+let step=0;
+
+const questions=[
+{
+ q:"Manam first meet ayina place enti? 💕",
+ ans:"bangalore",
+ warn:"Appude marchipoyava 😭"
+},
+{
+ q:"Nenu ninnu cute ga prema ga emani pilustha? 😘",
+ ans:"eshu",
+ warn:"Peii 😤"
+},
+{
+ q:"Nenu ninnu kalisinappudu first hug adigana leka kiss aa? 💋",
+ ans:"hug",
+ warn:"Prema tagipoindi 😔"
+}
+];
+
+function loadQuestion(){
+  const qbox=document.getElementById("qbox");
+  qbox.innerHTML=`
+    <div class="question">${questions[step].q}</div>
+    <input id="answer" placeholder="Type here 💭">
+    <br>
+    <button onclick="check()">Submit</button>
+    <div id="msg" class="warning"></div>
+  `;
+}
+
+function check(){
+  const val=document.getElementById("answer").value.toLowerCase().trim();
+  if(val===questions[step].ans){
+    step++;
+    if(step<questions.length){
+      loadQuestion();
+    }else{
+      document.getElementById("qbox").innerHTML=`
+        <div class="success">Prema chala vundi ga 😍❤️</div>
+        <div class="success">You are a Perfect Match 💍✨</div>
+        <button onclick="showSurprise()">Chinna Surprise undi 💝</button>
+      `;
+    }
+  }else{
+    document.getElementById("msg").innerText=questions[step].warn;
+  }
+}
+
+function showSurprise(){
+  document.getElementById("quiz").classList.add("hidden");
+  document.getElementById("photoScreen").classList.remove("hidden");
+}
+
+function nextScene(){
+  document.getElementById("photoScreen").classList.add("hidden");
+  document.getElementById("roseScreen").classList.remove("hidden");
+  floating();
+}
+
+function floating(){
+  setInterval(()=>{
+    const el=document.createElement("div");
+    el.className=Math.random()>0.5?"balloon":"heart-float";
+    el.innerHTML=Math.random()>0.5?"🎈":"❤️";
+    el.style.left=Math.random()*100+"vw";
+    el.style.fontSize=(Math.random()*20+20)+"px";
+    el.style.animationDuration=(Math.random()*4+4)+"s";
+    document.body.appendChild(el);
+    setTimeout(()=>el.remove(),8000);
+  },400);
+}
+
+function yes(){
+  alert("i love u kanna💍😍");
+}
+
+function no(){
+  alert(" oyee Mallii chusi cheppu 😜❤️");
+}
+</script>
+
+</body>
+</html>
